@@ -1,7 +1,17 @@
-# Self-test manifest: resolve this plugin from its own directory (via prova-plugin.toml) and run
-# tests/. A consumer would instead declare `kafka = "prova-rs/prova-kafka@v1"`.
-[run]
-paths = ["tests"]
+# One manifest, two hats. In Prova a package is one prova.toml-rooted unit; this one both exports a
+# namespace (a plugin — `[plugin]`) and runs its own proofs (a suite — `[run]`). Author the plugin in
+# init.lua; prove it in proofs/; ship both together.
+[plugin]
+name        = "kafka"
+description = "Kafka streams — docker-exec over the console tools, zero native code"
+license     = "MIT"
 
+# The range of prova versions this plugin is built against; a consumer is checked against it.
+[requires]
+prova = ">=0.3"
+
+# Resolve THIS plugin from its own directory, so the self-tests can `require("kafka")` exactly as
+# a consumer would. A CONSUMER instead pins it by source — a released tag:
+#   kafka = { git = "https://github.com/prova-rs/prova-kafka", tag = "v1" }
 [plugins]
 kafka = { path = "." }

@@ -1,8 +1,0 @@
-[plugin]
-name        = "kafka"
-entry       = "kafka.lua"
-description = "Kafka streams — docker-exec over the console tools, zero native code"
-license     = "MIT"
-
-[requires]
-prova = ">=0.2, <0.3"

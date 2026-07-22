@@ -42,7 +42,7 @@ either through the app's API (black-box) or directly with the client here.
 
 - `url` — `kafka://127.0.0.1:<port>`, the endpoint for the app under test.
 - `container` — the Docker handle (`:host_port`, `:run`, `:logs`, …).
-- `client` — the docker-exec client (implement its methods in `kafka.lua`).
+- `client` — the docker-exec client (implemented in `init.lua`; typed in `library/kafka.lua`).
 
 `opts`: `image`, `tag` (default `3.9.0`), `timeout` — the `prova.containerized` options.
 
@@ -54,8 +54,8 @@ is absent.
 ## Develop
 
 ```bash
-prova                       # runs tests/ against ./kafka.lua (needs Docker)
-prova plugin lint kafka.lua
+prova                       # runs proofs/ against ./init.lua (needs Docker)
+prova plugin lint init.lua
 ```
 
 MIT licensed.
