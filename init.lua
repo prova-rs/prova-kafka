@@ -1,7 +1,6 @@
--- prova-kafka — a Kafka stream/topics plugin via docker-exec over the console tools (zero native
--- code). The "stream" container shape, and the one that stresses the pattern most: the console
--- **producer reads stdin** (piped via a shell `printf`), and the tools live in `/opt/kafka/bin/` (not
--- on PATH). Re-expresses a bundled native client to see the surface cover streams too.
+-- prova-kafka: a Kafka package, docker-exec over the console tools (zero native code). Its contract
+-- is docs/design/contract.md. The "stream" container shape, and the one that stresses the pattern
+-- most: the console producer reads stdin, and the tools live in `/opt/kafka/bin/` (not on PATH).
 --
 --   local kafka = require("kafka")
 --   local stream = kafka.container(ctx)          -- { client, url, container }
@@ -9,10 +8,9 @@
 --   stream.client:produce("orders", "a", "b")
 --   stream.client:consume("orders", { max = 2 })  -- { "a", "b" }
 --
--- LIMIT (documented): the exec client connects to the broker at localhost:9092 *inside* the
--- container, so its own produce/consume work with a random host port. Driving an *external* app under
--- test against this broker needs a fixed host port matching the advertised listener — a case
--- prova.containerized doesn't yet cover (it publishes to random host ports). See the SDK notes.
+-- The broker is published on the host's fixed port 9092, not a random one: Kafka hands clients the
+-- address it advertises (localhost:9092), so an app under test on the host must dial that same port.
+-- One broker per host at a time.
 
 local TOPICS = "/opt/kafka/bin/kafka-topics.sh"
 local PRODUCER = "/opt/kafka/bin/kafka-console-producer.sh"
